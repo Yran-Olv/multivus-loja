@@ -3,14 +3,16 @@ import type { Software } from "@/lib/db"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Star, CheckCircle2 } from "lucide-react"
+import { Star, CheckCircle2, Sparkles, ArrowRight } from "lucide-react"
 import * as Icons from "lucide-react"
 import Link from "next/link"
 
+export const dynamic = "force-dynamic"
+
 export const metadata = {
-  title: "Softwares, Automação de WhatsApp e Sistemas em Santa Juliana - MG",
+  title: "Softwares Multivus com Prints Reais e Menor Mensalidade da Internet",
   description:
-    "Multivus OS, automação de atendimento via WhatsApp com chatbot e multiatendimento, criação de sites e sistemas sob medida em Santa Juliana - MG.",
+    "Conheça os softwares desenvolvidos pela Multivus Informática: Multivus CRM, MultivusOS, Multivus Atendimento, Multivus Barber, Multivus Delivery, Achadinhos e Enxoval de Casamento. Mensalidade promocional no 1º ano.",
   alternates: { canonical: "/softwares" },
 }
 
@@ -23,7 +25,7 @@ async function getSoftware() {
     const result = await sql!<Software[]>`
       SELECT * FROM softwares 
       WHERE is_active = true 
-      ORDER BY is_featured DESC, created_at DESC
+      ORDER BY is_featured DESC, id ASC
     `
     return result
   } catch (error) {
@@ -38,6 +40,104 @@ function getIconComponent(iconName: string | null) {
   return IconComponent || Icons.Code2
 }
 
+function SoftwareCard({ software }: { software: Software }) {
+  const Icon = getIconComponent(software.icon)
+  const coverImage = Array.isArray(software.screenshots) && software.screenshots.length > 0 ? software.screenshots[0] : null
+
+  return (
+    <Card className="card-glow flex flex-col overflow-hidden">
+      {coverImage && (
+        <Link href={`/softwares/${software.id}`} className="group relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-slate-100">
+          <img
+            src={coverImage}
+            alt={`Tela real do sistema ${software.name}`}
+            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+            {software.category && (
+              <Badge className="bg-[#0A1D56]/90 text-white border-0 text-[11px] font-semibold">
+                {software.category}
+              </Badge>
+            )}
+          </div>
+          {software.screenshots && software.screenshots.length > 1 && (
+            <Badge className="absolute bottom-2.5 right-2.5 bg-white/95 text-[#0A1D56] border border-slate-200 text-[11px] font-semibold">
+              {software.screenshots.length} telas reais
+            </Badge>
+          )}
+        </Link>
+      )}
+
+      <CardHeader className="pb-3">
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <div className="p-2.5 bg-[#EFF6FF] border border-[#DBEAFE] rounded-xl">
+            <Icon className="h-6 w-6 text-[#0044BB]" />
+          </div>
+          <div className="flex flex-wrap gap-1.5 justify-end">
+            {software.version && (
+              <Badge variant="outline" className="text-xs border-slate-300 text-slate-600">
+                v{software.version}
+              </Badge>
+            )}
+            {software.is_free ? (
+              <Badge className="bg-green-100 text-green-800 border-green-200">Grátis</Badge>
+            ) : (
+              <Badge className="bg-[#ECFDF5] text-[#166534] border border-[#BBF7D0] text-[11px] font-semibold">
+                1º Ano Promo
+              </Badge>
+            )}
+          </div>
+        </div>
+        <CardTitle className="text-xl text-[#0A1D56]">{software.name}</CardTitle>
+        <CardDescription className="mt-1.5 text-slate-600 leading-relaxed">
+          {software.short_description || software.description || "Sem descrição disponível"}
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent className="flex-1 flex flex-col gap-4 pt-0">
+        {software.features && software.features.length > 0 && (
+          <div className="space-y-1.5">
+            {software.features.slice(0, 4).map((feature, idx) => (
+              <div key={idx} className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="h-4 w-4 text-[#0044BB] mt-0.5 shrink-0" />
+                <span className="text-slate-600">{feature}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-auto pt-4 border-t border-border">
+          <div className="flex items-end justify-between gap-2 mb-3">
+            <div>
+              <span className="text-xs font-medium text-slate-500 block">{software.platform}</span>
+              {!software.is_free && software.price && (
+                <span className="text-[11px] font-semibold text-[#16A34A]">
+                  Valor promocional no 1º ano
+                </span>
+              )}
+            </div>
+            {!software.is_free && software.price && (
+              <div className="text-right">
+                <span className="text-2xl font-extrabold text-[#0044BB]">
+                  R$ {Number(software.price).toFixed(2).replace(".", ",")}
+                </span>
+                <span className="text-xs font-semibold text-slate-500">/mês</span>
+              </div>
+            )}
+          </div>
+          <Link href={`/softwares/${software.id}`} className="block">
+            <Button className="w-full bg-primary hover:bg-[#003594] text-white font-semibold">
+              Ver Prints Reais e Contratar
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 export default async function SoftwaresPage() {
   const softwareList = await getSoftware()
   const featuredSoftware = softwareList.filter((s) => s.is_featured)
@@ -46,18 +146,19 @@ export default async function SoftwaresPage() {
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="bg-gradient-to-b from-card to-background py-16 md:py-24">
+      <section className="hero-gradient border-b border-border py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <Badge variant="secondary" className="mb-2">
-              <Star className="mr-1 h-3 w-3" />
-              Desenvolvido pela MULTIVUS
+            <Badge className="bg-[#EFF6FF] text-[#0044BB] border border-[#BFDBFE] px-3 py-1">
+              <Sparkles className="mr-1.5 h-3.5 w-3.5" />
+              Sistemas Próprios Multivus · Menor Mensalidade da Internet no 1º Ano
             </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold text-balance">
-              Nossos <span className="text-primary">Softwares</span>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#0A1D56] text-balance">
+              Nossos <span className="text-primary">Softwares</span> em Produção
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              Soluções desenvolvidas pela MULTIVUS para otimizar a gestão do seu negócio e facilitar o trabalho técnico
+            <p className="text-lg md:text-xl text-slate-600 leading-relaxed">
+              Sistemas reais desenvolvidos pela Multivus Informática com telas reais, suporte direto no WhatsApp e{" "}
+              <strong className="text-[#0A1D56]">mensalidades promocionais de lançamento no 1º ano</strong>.
             </p>
           </div>
         </div>
@@ -67,61 +168,14 @@ export default async function SoftwaresPage() {
       {featuredSoftware.length > 0 && (
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold mb-8">Em Destaque</h2>
+            <div className="flex items-center gap-2 mb-8">
+              <Star className="h-6 w-6 text-[#0044BB]" />
+              <h2 className="text-3xl font-bold text-[#0A1D56]">Principais Sistemas</h2>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredSoftware.map((software) => {
-                const Icon = getIconComponent(software.icon)
-                return (
-                  <Card key={software.id} className="card-glow flex flex-col">
-                    <CardHeader>
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="p-3 bg-primary/10 rounded-lg">
-                          <Icon className="h-8 w-8 text-primary" />
-                        </div>
-                        {software.is_free && (
-                          <Badge variant="secondary" className="bg-green-500/10 text-green-600 border-green-500/20">
-                            Grátis
-                          </Badge>
-                        )}
-                      </div>
-                      <CardTitle className="text-xl">{software.name}</CardTitle>
-                      <p className="text-sm text-muted-foreground">v{software.version}</p>
-                      <CardDescription className="mt-2">
-                        {software.short_description || software.description || "Sem descrição disponível"}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex-1 flex flex-col gap-4">
-                      {/* Features */}
-                      {software.features && software.features.length > 0 && (
-                        <div className="space-y-2">
-                          {software.features.slice(0, 4).map((feature, idx) => (
-                            <div key={idx} className="flex items-start gap-2 text-sm">
-                              <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                              <span className="text-muted-foreground">{feature}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Platform & Price */}
-                      <div className="mt-auto pt-4 border-t border-border">
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-sm text-muted-foreground">{software.platform}</span>
-                          {!software.is_free && software.price && (
-                            <div className="text-right">
-                              <p className="text-xs text-muted-foreground">A partir de</p>
-                              <span className="text-2xl font-bold text-primary">R$ {Number(software.price).toFixed(2).replace(".", ",")}</span>
-                            </div>
-                          )}
-                        </div>
-                        <Link href={`/softwares/${software.id}`} className="block">
-                          <Button className="w-full">Ver Detalhes</Button>
-                        </Link>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )
-              })}
+              {featuredSoftware.map((software) => (
+                <SoftwareCard key={software.id} software={software} />
+              ))}
             </div>
           </div>
         </section>
@@ -129,75 +183,26 @@ export default async function SoftwaresPage() {
 
       {/* Other Software */}
       {otherSoftware.length > 0 && (
-        <section className="py-16 bg-card">
+        <section className="py-16 bg-[#EFF6FF]/60 border-t border-[#DBEAFE]">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold mb-8">Outros Softwares</h2>
+            <h2 className="text-3xl font-bold text-[#0A1D56] mb-8">Mais Soluções Multivus</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {otherSoftware.map((software) => {
-                const Icon = getIconComponent(software.icon)
-                return (
-                  <Card key={software.id} className="card-glow flex flex-col">
-                    <CardHeader>
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="p-3 bg-primary/10 rounded-lg">
-                          <Icon className="h-8 w-8 text-primary" />
-                        </div>
-                        {software.is_free && (
-                          <Badge variant="secondary" className="bg-green-500/10 text-green-600 border-green-500/20">
-                            Grátis
-                          </Badge>
-                        )}
-                      </div>
-                      <CardTitle className="text-xl">{software.name}</CardTitle>
-                      <p className="text-sm text-muted-foreground">v{software.version}</p>
-                      <CardDescription className="mt-2">
-                        {software.short_description || software.description || "Sem descrição disponível"}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex-1 flex flex-col gap-4">
-                      {/* Platform & Price */}
-                      <div className="mt-auto pt-4">
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-sm text-muted-foreground">{software.platform}</span>
-                          {!software.is_free && software.price && (
-                            <div className="text-right">
-                              <p className="text-xs text-muted-foreground">A partir de</p>
-                              <span className="text-xl font-bold text-primary">R$ {Number(software.price).toFixed(2).replace(".", ",")}</span>
-                            </div>
-                          )}
-                        </div>
-                        <Link href={`/softwares/${software.id}`} className="block">
-                          <Button variant="outline" className="w-full bg-transparent">
-                            Ver Detalhes
-                          </Button>
-                        </Link>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )
-              })}
+              {otherSoftware.map((software) => (
+                <SoftwareCard key={software.id} software={software} />
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* CTA Section */}
-      <section className="py-16 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-balance">Precisa de um Software Personalizado?</h2>
-            <p className="text-lg text-primary-foreground/90 leading-relaxed">
-              A MULTIVUS também desenvolve soluções sob medida para o seu negócio. Entre em contato e vamos conversar
-              sobre suas necessidades!
-            </p>
-            <Link href="/contato">
-              <Button size="lg" variant="secondary" className="w-full sm:w-auto">
-                Solicitar Orçamento
-              </Button>
-            </Link>
+      {/* Empty State */}
+      {softwareList.length === 0 && (
+        <section className="py-20 bg-background">
+          <div className="container mx-auto px-4 text-center">
+            <p className="text-muted-foreground text-lg">Nenhum software disponível no momento.</p>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   )
 }
