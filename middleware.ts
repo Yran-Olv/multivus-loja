@@ -3,8 +3,6 @@ import type { NextRequest } from "next/server"
 import { jwtVerify } from "jose"
 import { addSecurityHeaders, getClientIP, validateOrigin, logSecurityEvent, getJwtSecret } from "@/lib/security"
 
-const secret = getJwtSecret()
-
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname
   const hostname = request.headers.get("host") || ""
@@ -172,7 +170,7 @@ export async function middleware(request: NextRequest) {
     }
     
     try {
-      await jwtVerify(token, secret)
+      await jwtVerify(token, getJwtSecret())
       // Token válido, permitir acesso (a rota ainda pode verificar novamente se necessário)
       return NextResponse.next()
     } catch (error) {
@@ -193,7 +191,7 @@ export async function middleware(request: NextRequest) {
     }
 
     try {
-      await jwtVerify(token, secret)
+      await jwtVerify(token, getJwtSecret())
     } catch (error) {
       logSecurityEvent("suspicious", clientIP, { reason: "invalid_token", pathname })
       const loginUrl = new URL("/admin/login", request.url)

@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from "next/server"
 import { jwtVerify } from "jose"
 import { getJwtSecret } from "@/lib/security"
 
-const secret = getJwtSecret()
-
 export async function verifyAuth(request: NextRequest): Promise<{ isValid: boolean; userId?: number }> {
   try {
     const token = request.cookies.get("auth-token")?.value
@@ -12,7 +10,7 @@ export async function verifyAuth(request: NextRequest): Promise<{ isValid: boole
       return { isValid: false }
     }
 
-    const { payload } = await jwtVerify(token, secret)
+    const { payload } = await jwtVerify(token, getJwtSecret())
     return { isValid: true, userId: payload.id as number }
   } catch (error) {
     return { isValid: false }
