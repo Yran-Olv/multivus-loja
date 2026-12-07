@@ -82,12 +82,20 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-white mb-4">Serviços em Santa Juliana - MG</h3>
             <ul className="space-y-2.5 text-sm text-blue-200/85">
+              <li>
+                <Link href="/loja-de-informatica-santa-juliana-mg" className="hover:text-white transition-colors">
+                  Loja de Informática em Santa Juliana - MG
+                </Link>
+              </li>
+              <li>
+                <Link href="/assistencia-tecnica-santa-juliana-mg" className="hover:text-white transition-colors">
+                  Assistência Técnica em Santa Juliana - MG
+                </Link>
+              </li>
               <li>Manutenção de Notebooks e Computadores</li>
               <li>Manutenção de Impressoras</li>
-              <li>Formatação e Upgrades (SSD e RAM)</li>
               <li>Criação de Sites e Aplicativos</li>
               <li>Automação de WhatsApp e Chatbots</li>
-              <li>Suporte Técnico para Empresas</li>
             </ul>
           </div>
 

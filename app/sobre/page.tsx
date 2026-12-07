@@ -34,8 +34,8 @@ export default function SobrePage() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold mb-6">Nossa História</h2>
-          <div className="prose prose-invert max-w-none space-y-4 text-muted-foreground leading-relaxed">
+          <h2 className="text-3xl font-bold text-[#0A1D56] mb-6">Nossa História</h2>
+          <div className="prose prose-slate max-w-none space-y-4 text-slate-600 leading-relaxed prose-strong:text-[#0A1D56]">
             <p>
               A <strong>MULTIVUS</strong> nasceu em 2022 com um propósito claro: oferecer soluções em tecnologia com
               qualidade, transparência e atendimento próximo, atendendo residências e empresas da região de
