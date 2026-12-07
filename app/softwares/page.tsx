@@ -8,8 +8,10 @@ import * as Icons from "lucide-react"
 import Link from "next/link"
 
 export const metadata = {
-  title: "Softwares | MULTIVUS",
-  description: "Conheça os softwares desenvolvidos pela MULTIVUS para gestão empresarial e suporte técnico",
+  title: "Softwares, Automação de WhatsApp e Sistemas em Santa Juliana - MG",
+  description:
+    "Multivus OS, automação de atendimento via WhatsApp com chatbot e multiatendimento, criação de sites e sistemas sob medida em Santa Juliana - MG.",
+  alternates: { canonical: "/softwares" },
 }
 
 async function getSoftware() {

@@ -1,4 +1,12 @@
+import type { Metadata } from "next"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+
+export const metadata: Metadata = {
+  title: "Contato e Endereço em Santa Juliana - MG",
+  description:
+    "Fale com a Multivus Informática em Santa Juliana - MG: R. Hélio Antônio da Cunha, 615 – Horácio Ferreira. WhatsApp (34) 93300-5932. Seg. a Sex. 7h às 19h e Sáb. 7h às 15h.",
+  alternates: { canonical: "/contato" },
+}
 import { Badge } from "@/components/ui/badge"
 import { Phone, Mail, MapPin, Clock } from "lucide-react"
 import { ContactForm } from "@/components/contact-form"
@@ -68,9 +76,9 @@ export default function ContatoPage() {
                       <div>
                         <CardTitle className="text-lg">Endereço</CardTitle>
                         <CardDescription>
-                          ponto comerial em breve!!
+                          R. Hélio Antônio da Cunha, 615 – Horácio Ferreira
                           <br />
-                          Santa Juliana, MG - CEP 38175-000
+                          Santa Juliana - MG, CEP 38175-000
                         </CardDescription>
                       </div>
                     </div>
@@ -78,22 +86,22 @@ export default function ContatoPage() {
                 </Card>
 
                 <Card className="card-glow">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <Clock className="h-6 w-6 text-primary" />
-                  <div>
-                    <CardTitle className="text-lg">Horário de Funcionamento</CardTitle>
-                    <CardDescription>
-                      Segunda a sexta: 08h às 18h  
-                      <br />
-                      Sábado: 08h às 13h  
-                      <br />
-                      Atendimento 24h para clientes com contrato
-                    </CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-</Card>
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <Clock className="h-6 w-6 text-primary" />
+                      <div>
+                        <CardTitle className="text-lg">Horário de Funcionamento</CardTitle>
+                        <CardDescription>
+                          Segunda a sexta: 07h às 19h
+                          <br />
+                          Sábado: 07h às 15h
+                          <br />
+                          Atendimento rápido via WhatsApp: (34) 93300-5932
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
               </div>
             </div>
 

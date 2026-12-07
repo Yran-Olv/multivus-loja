@@ -4,115 +4,99 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Estilos para campos autofill do navegador */
-/* Usa :is() para suportar tanto :autofill (padrão) quanto :-webkit-autofill (Chrome/Safari) */
-/* Nota: Chrome usa !important nos estilos padrão, então precisamos usar técnicas especiais */
 input:is(:-webkit-autofill, :autofill),
 textarea:is(:-webkit-autofill, :autofill) {
-  /* Forçar cor do texto branca */
-  -webkit-text-fill-color: white !important;
-  color: white !important;
-  /* Transição longa para evitar o fundo amarelo padrão do Chrome */
+  -webkit-text-fill-color: var(--foreground) !important;
+  color: var(--foreground) !important;
   transition: background-color 5000s ease-in-out 0s;
-  /* Forçar fundo transparente ou do tema */
-  -webkit-box-shadow: 0 0 0 1000px oklch(var(--background)) inset !important;
-  box-shadow: 0 0 0 1000px oklch(var(--background)) inset !important;
-}
-
-/* Estilos específicos para modo escuro */
-.dark input:is(:-webkit-autofill, :autofill),
-.dark textarea:is(:-webkit-autofill, :autofill) {
-  -webkit-text-fill-color: white !important;
-  color: white !important;
-  transition: background-color 5000s ease-in-out 0s;
-  -webkit-box-shadow: 0 0 0 1000px oklch(var(--background)) inset !important;
-  box-shadow: 0 0 0 1000px oklch(var(--background)) inset !important;
-}
-
-/* Estilos para modo claro também */
-:root:not(.dark) input:is(:-webkit-autofill, :autofill),
-:root:not(.dark) textarea:is(:-webkit-autofill, :autofill) {
-  -webkit-text-fill-color: white !important;
-  color: white !important;
-  transition: background-color 5000s ease-in-out 0s;
-  -webkit-box-shadow: 0 0 0 1000px oklch(var(--background)) inset !important;
-  box-shadow: 0 0 0 1000px oklch(var(--background)) inset !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
+  box-shadow: 0 0 0 1000px var(--background) inset !important;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Identidade visual oficial MULTIVUS INFORMÁTICA (Azul Royal + Marinho + Branco limpo) */
+  --mv-navy: #0a1d56;
+  --mv-navy-deep: #07143d;
+  --mv-royal: #0044bb;
+  --mv-blue: #1d4ed8;
+  --mv-electric: #0088ff;
+  --mv-cyan: #0891b2;
+  --mv-ice: #eff6ff;
+  --mv-whatsapp: #16a34a;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0044bb;
+  --primary-foreground: #ffffff;
+  --secondary: #eff6ff;
+  --secondary-foreground: #0a1d56;
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+  --accent: #dbeafe;
+  --accent-foreground: #0a1d56;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d8e2ef;
+  --input: #cbd5e1;
+  --ring: #2563eb;
+  --chart-1: #0044bb;
+  --chart-2: #0891b2;
+  --chart-3: #0a1d56;
+  --chart-4: #16a34a;
+  --chart-5: #2563eb;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #0044bb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eff6ff;
+  --sidebar-accent-foreground: #0a1d56;
+  --sidebar-border: #d8e2ef;
+  --sidebar-ring: #2563eb;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  /* Updating primary color to blue for MULTIVUS branding */
-  --primary: oklch(0.588 0.205 250.942);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: #0b1220;
+  --foreground: #f8fafc;
+  --card: #111a2e;
+  --card-foreground: #f8fafc;
+  --popover: #111a2e;
+  --popover-foreground: #f8fafc;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1d3557;
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #24324a;
+  --input: #24324a;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #06b6d4;
+  --chart-3: #60a5fa;
+  --chart-4: #22c55e;
+  --chart-5: #818cf8;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #24324a;
+  --sidebar-ring: #3b82f6;
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -159,13 +143,20 @@ textarea:is(:-webkit-autofill, :autofill) {
     @apply bg-background text-foreground;
   }
 
-  /* Custom styles for MULTIVUS */
+  /* Custom styles for MULTIVUS INFORMÁTICA */
   .hero-gradient {
-    @apply bg-gradient-to-br from-background via-background to-primary/5;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(0, 136, 255, 0.14), transparent 45%),
+      radial-gradient(circle at 12% 85%, rgba(0, 68, 187, 0.09), transparent 45%),
+      linear-gradient(180deg, #ffffff 0%, #f1f6fd 65%, #f8fafc 100%);
+  }
+
+  .mv-navy-gradient {
+    background: linear-gradient(135deg, #07143d 0%, #0a1d56 52%, #003b9e 100%);
   }
 
   .card-glow {
-    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/10;
+    @apply bg-card border border-border transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10;
   }
 
   /* Scrollbar hide utility */
@@ -177,11 +168,11 @@ textarea:is(:-webkit-autofill, :autofill) {
     display: none;
   }
 
-  /* Grid pattern background */
+  /* Grid pattern background (light-mode friendly) */
   .bg-grid-pattern {
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image:
+      linear-gradient(to right, rgba(10, 29, 86, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 29, 86, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 }

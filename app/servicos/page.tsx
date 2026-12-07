@@ -1,5 +1,13 @@
+import type { Metadata } from "next"
 import { sql } from "@/lib/db"
 import type { Service } from "@/lib/db"
+
+export const metadata: Metadata = {
+  title: "Assistência Técnica e Manutenção de Informática em Santa Juliana - MG",
+  description:
+    "Manutenção de computadores, notebooks e impressoras, formatação, upgrades SSD/RAM, redes e suporte técnico em Santa Juliana - MG. Orçamento rápido pelo WhatsApp (34) 93300-5932.",
+  alternates: { canonical: "/servicos" },
+}
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"

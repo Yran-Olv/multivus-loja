@@ -1,4 +1,12 @@
+import type { Metadata } from "next"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+
+export const metadata: Metadata = {
+  title: "Sobre a Multivus Informática em Santa Juliana - MG",
+  description:
+    "Conheça a Multivus Informática: mais de 5 anos oferecendo assistência técnica de computadores, notebooks e impressoras, softwares e automação em Santa Juliana - MG.",
+  alternates: { canonical: "/sobre" },
+}
 import { Badge } from "@/components/ui/badge"
 import { Award, Target, Users, Heart, CheckCircle2 } from "lucide-react"
 

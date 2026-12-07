@@ -1,7 +1,10 @@
 import { MetadataRoute } from "next"
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.FRONTEND_DOMAIN || "http://localhost:3000"
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.FRONTEND_DOMAIN ||
+    "https://multivus.shop"
 
   return {
     rules: [
@@ -12,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   }
 }
-

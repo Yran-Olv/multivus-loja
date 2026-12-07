@@ -1,5 +1,13 @@
+import type { Metadata } from "next"
 import { sql } from "@/lib/db"
 import type { Product } from "@/lib/db"
+
+export const metadata: Metadata = {
+  title: "Produtos, Peças e Periféricos de Informática em Santa Juliana - MG",
+  description:
+    "Compre peças de computador, SSDs, memórias, periféricos, cabos e acessórios de informática em Santa Juliana - MG com pagamento Pix e retirada na Multivus Informática.",
+  alternates: { canonical: "/produtos" },
+}
 import { ProductGrid } from "@/components/product-grid"
 import { AdvancedProductFilters } from "@/components/advanced-product-filters"
 import { Badge } from "@/components/ui/badge"

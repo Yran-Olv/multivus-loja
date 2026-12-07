@@ -1,5 +1,1 @@
-import { redirect } from "next/navigation"
-
-export default function RootPage() {
-  redirect("/home")
-}
+export { default, metadata } from "./home/page"

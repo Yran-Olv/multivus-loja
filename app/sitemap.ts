@@ -2,9 +2,11 @@ import { MetadataRoute } from "next"
 import { sql } from "@/lib/db"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.FRONTEND_DOMAIN || "http://localhost:3000"
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.FRONTEND_DOMAIN ||
+    "https://multivus.shop"
 
-  // Páginas estáticas
   const staticPages = [
     {
       url: baseUrl,
@@ -22,25 +24,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/servicos`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
-      priority: 0.8,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/solicitar-servico`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/softwares`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/sobre`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.75,
     },
     {
       url: `${baseUrl}/contato`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
@@ -50,7 +58,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
-  // Produtos
   let products: any[] = []
   try {
     if (sql) {
@@ -67,7 +74,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  // Softwares
   let softwares: any[] = []
   try {
     if (sql) {
@@ -84,15 +90,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  // Posts do blog (tabela opcional - pode não existir)
   let posts: any[] = []
   try {
     if (sql) {
       posts = (await sql!`SELECT slug FROM posts WHERE is_published = true`) as any[]
     }
   } catch (error: any) {
-    // Tabela posts pode não existir ainda - não é crítico
-    if (error?.code === '42P01' || error?.message?.includes('does not exist')) {
+    if (error?.code === "42P01" || error?.message?.includes("does not exist")) {
       console.warn("[Sitemap] Posts table not found (optional):", error.message)
     } else {
       console.error("Erro ao buscar posts para sitemap:", error)
@@ -108,4 +112,3 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...staticPages, ...productPages, ...softwarePages, ...blogPages]
 }
-
